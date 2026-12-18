@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bank Statement PDF to Excel (.xlsx) — Local, With a Tie-out Sheet | LocalTieout</title>
+  <meta name="description" content="Convert bank statement PDFs to Excel .xlsx locally in your browser, including a tie-out sheet that shows whether opening + transactions = closing." />
+  <link rel="canonical" href="https://wubiaoqing.github.io/localtieout/bank-statement-pdf-to-excel.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Bank statement PDF to Excel, with the balance check included" />
+  <meta property="og:description" content="Convert bank statement PDFs to Excel .xlsx locally in your browser, including a tie-out sheet that shows whether opening + transactions = closing." />
+  <meta property="og:url" content="https://wubiaoqing.github.io/localtieout/bank-statement-pdf-to-excel.html" />
+  <meta property="og:image" content="https://wubiaoqing.github.io/localtieout/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./assets/index-I4TxZWkV.css" />
+  <script src="./analytics-config.js"></script>
+  <script src="./analytics.js"></script>
+  <style>
+    .guide{max-width:820px;margin:0 auto;padding:36px 20px 60px}
+    .guide h1{font-size:2.2rem;line-height:1.2}
+    .guide h2{margin-top:1.8em}
+    .guide table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff}
+    .guide th,.guide td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+    .guide th{background:#f1f5f3}
+    .guide details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+    .guide .cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+    .guide-nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:#fff}
+  </style>
+</head>
+<body>
+  <nav class="guide-nav" aria-label="Guide navigation"><a class="brand" href="./"><img src="./favicon.svg" width="26" height="26" alt="" /> <strong>LocalTieout</strong></a><a href="./#converter">Converter</a><a href="./#feedback">Feedback</a><a href="./privacy.html">Privacy</a></nav>
+  <main class="guide">
+    <div class="pill"><span class="dot"></span> 100% local · no upload · no sign-up</div>
+    <h1>Bank statement PDF to Excel, with the balance check included</h1>
+    <div class="cta"><a class="btn btn-primary btn-lg" href="./#converter">Open the free converter</a><a class="btn btn-outline btn-lg" href="./">See all features</a></div>
+    
+<p class="lead">Excel’s own “Get Data from PDF” and copy-paste often struggle with statement tables: wrapped descriptions become new rows, columns drift, and minus signs disappear. LocalTieout rebuilds the transaction table from the text positions inside the PDF and saves it as an Excel workbook — all inside your browser, without uploading the statement.</p>
+<h2>What’s inside the Excel file</h2>
+<ul>
+<li><strong>Transactions sheet:</strong> date, description, amount — as one signed column or separate money-out / money-in columns — and the balance if you keep it.</li>
+<li><strong>Tie-out sheet:</strong> for each statement, the number of transactions, opening balance, printed closing balance, computed closing balance, difference, status, and how many running-balance rows matched or broke.</li>
+</ul>
+<p>The tie-out sheet is useful as a record that the extracted figures agree with the statement, for example when you hand a workbook to a client or keep it with tax papers.</p>
+<h2>Steps</h2>
+<ol>
+<li>Drop one or more statement PDFs on the <a href="./#converter">converter</a>.</li>
+<li>Review the summary. If rows are flagged, click the cell and correct it; the check re-runs instantly.</li>
+<li>Optionally combine several months with <em>Merge all files</em> (Pro), sorted by date, with a source column showing which statement each row came from.</li>
+<li>Click <strong>Excel .xlsx</strong>.</li>
+</ol>
+<h2>Excel or CSV?</h2>
+<table>
+<thead><tr><th></th><th>Excel .xlsx</th><th>CSV</th></tr></thead>
+<tbody>
+<tr><td>Tie-out sheet</td><td>Included</td><td>Not included</td></tr>
+<tr><td>Multiple statements in one file</td><td>Yes, merged (Pro)</td><td>Yes, merged (Pro)</td></tr>
+<tr><td>Opens in</td><td>Excel, LibreOffice, Google Sheets (import)</td><td>Almost anything</td></tr>
+<tr><td>Plan</td><td>Pro</td><td>Free for the first 15 rows per statement, 3 exports/day</td></tr>
+</tbody>
+</table>
+<p>If you only need the rows and not the tie-out sheet, the free CSV export may be enough. You can also use <strong>Copy</strong> to paste rows straight into an open spreadsheet.</p>
+<h2>Common problems with statement PDFs in Excel</h2>
+<ul>
+<li><strong>Descriptions wrap onto extra lines.</strong> LocalTieout groups continuation lines with the transaction they belong to.</li>
+<li><strong>Amounts land in the wrong column.</strong> Column positions are detected from the header and the alignment of numbers.</li>
+<li><strong>Dates without a year.</strong> The year is taken from the statement period.</li>
+<li><strong>European decimals.</strong> 1.234,56 is read as 1234.56.</li>
+</ul>
+<p>No converter gets every layout right, which is why the balance check is there: it tells you whether the result adds up. Excel export is a Pro feature, and purchasing isn’t open yet; you can still convert and check any statement for free.</p>
+
+    <div class="cta"><a class="btn btn-primary btn-lg" href="./#converter">Convert a statement now</a></div>
+    <h2>Related guides</h2>
+    <ul><li><a href="./bank-statement-pdf-to-csv.html">Bank statement PDF to CSV</a></li><li><a href="./bank-statement-to-qbo.html">Bank statement to QBO</a></li><li><a href="./credit-card-statement-to-excel.html">Credit card statement to Excel</a></li></ul>
+  </main>
+  <footer class="footer"><div class="wrap footer-in"><div>© 2026 LocalTieout · <a href="./">Home</a> · <a href="./privacy.html">Privacy</a> · <a href="./#feedback">Feedback</a></div><div class="muted small">Not affiliated with any bank, Intuit or Xero. QuickBooks is a trademark of Intuit Inc.</div></div></footer>
+</body>
+</html>

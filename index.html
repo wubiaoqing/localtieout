@@ -32,8 +32,8 @@
     ]
   }
   </script>
-  <script type="module" crossorigin src="./assets/index-DMcIV-OB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B2K__nbV.css">
+  <script type="module" crossorigin src="./assets/index-fOysIY6x.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-I4TxZWkV.css">
 </head>
 <body>
   <header class="nav">
@@ -48,6 +48,7 @@
         <a href="#privacy">Privacy</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
+        <a href="#feedback">Feedback</a>
       </nav>
       <div class="nav-cta">
         <button class="btn btn-ghost btn-sm" id="nav-activate">Activate license</button>
@@ -168,6 +169,32 @@
           </div>
         </div>
       </div>
+      <div class="feedback-box" id="feedback">
+        <div class="feedback-intro">
+          <strong>Did a statement parse incorrectly, or have a suggestion?</strong>
+          <p class="small muted">Send a short note right here — no sign-in, no email needed. <strong>Please don’t include bank statement contents, account numbers, amounts or other personal financial details.</strong> Your uploaded PDF and its contents are never attached or sent.</p>
+        </div>
+        <form id="feedback-form" class="feedback-form" novalidate>
+          <fieldset class="feedback-cats">
+            <legend class="small">What is it about?</legend>
+            <label><input type="radio" name="fb-category" value="parsing" checked /> Parsing problem</label>
+            <label><input type="radio" name="fb-category" value="suggestion" /> Suggestion</label>
+            <label><input type="radio" name="fb-category" value="other" /> Other</label>
+          </fieldset>
+          <label class="small" for="fb-issuer">Bank or card issuer (optional, name only)</label>
+          <input type="text" id="fb-issuer" maxlength="60" autocomplete="off" placeholder="e.g. Chase, Barclays" />
+          <label class="small" for="fb-message">Your message</label>
+          <textarea id="fb-message" rows="3" maxlength="1500" placeholder="e.g. Dates like 03 Feb 26 came out wrong. Describe the layout in words — no statement contents."></textarea>
+          <label class="small" for="fb-email">Email for a reply (optional)</label>
+          <input type="email" id="fb-email" maxlength="120" autocomplete="off" placeholder="Only if you want a reply" />
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="fb-website" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="feedback-actions">
+            <button class="btn btn-primary btn-sm" id="fb-submit" type="submit">Send feedback</button>
+            <span class="small" id="fb-status" role="status" aria-live="polite"></span>
+          </div>
+          <p class="small muted" id="fb-availability" hidden>Feedback sending isn’t available yet. Messages typed here are not sent or stored.</p>
+        </form>
+      </div>
     </section>
 
     <section class="wrap section" id="how">
@@ -233,7 +260,7 @@
     <section class="wrap section" id="faq">
       <div class="section-head"><h2>FAQ</h2></div>
       <div class="faq">
-        <details><summary>Is my bank statement uploaded anywhere?</summary><p>No. The PDF is opened and parsed inside your browser. The only network requests are for loading this site’s own files, and — only if you buy or activate Pro — checking your license key with the payment provider. Your statement data is never included.</p></details>
+        <details><summary>Is my bank statement uploaded anywhere?</summary><p>No. The PDF is opened and parsed inside your browser. The only network requests are for loading this site’s own files, and — only if you buy or activate Pro — checking your license key with the payment provider. Your statement data is never included. See the <a href="./privacy.html">privacy page</a> for details.</p></details>
         <details><summary>Which statements work?</summary><p>Text-based PDFs (you can select the text) from banks and card issuers, including layouts with separate withdrawal/deposit columns, a single signed amount column, CR/DR markers, parentheses for negatives, European 1.234,56 decimals, and UK/US/ISO date formats. If a row is misread, the balance check flags it and you can fix it in the table.</p></details>
         <details><summary>What does “tied out” mean?</summary><p>For each row with a printed running balance we check that previous balance + amount = balance. We also check opening balance + all transactions = closing balance, and printed totals when present. “Tied” means the extracted numbers agree to the cent. It is a consistency check, not an audit.</p></details>
         <details><summary>Do you support scanned statements?</summary><p>Not yet. If you can’t highlight text in your PDF viewer, it’s a scanned image and we’ll tell you so.</p></details>
@@ -245,7 +272,8 @@
 
   <footer class="footer">
     <div class="wrap footer-in">
-      <div>© <span id="year"></span> LocalTieout · <a href="./privacy.html">Privacy</a></div>
+      <div>© <span id="year"></span> LocalTieout · <a href="./privacy.html">Privacy</a> · <a href="#feedback">Feedback</a></div>
+      <div class="small footer-guides">Guides: <a href="./bank-statement-pdf-to-csv.html">Bank statement PDF to CSV</a> · <a href="./bank-statement-pdf-to-excel.html">Bank statement PDF to Excel</a> · <a href="./bank-statement-to-qbo.html">Bank statement to QBO</a> · <a href="./credit-card-statement-to-excel.html">Credit card statement to Excel</a></div>
       <div class="muted small">Not affiliated with any bank, Intuit or Xero. QuickBooks is a trademark of Intuit Inc.</div>
     </div>
   </footer>
@@ -292,5 +320,9 @@
   </dialog>
 
   <div id="toast" class="toast" role="status" hidden></div>
+  <script src="./analytics-config.js"></script>
+  <script src="./analytics.js"></script>
+  <script src="./feedback-config.js"></script>
+  <script src="./feedback.js"></script>
 </body>
 </html>

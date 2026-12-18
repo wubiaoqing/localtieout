@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bank Statement PDF to QBO / OFX for QuickBooks | LocalTieout</title>
+  <meta name="description" content="Create QBO (Web Connect) or OFX files from bank and credit card statement PDFs, processed in your browser with stable transaction IDs and a balance check." />
+  <link rel="canonical" href="https://wubiaoqing.github.io/localtieout/bank-statement-to-qbo.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Turn bank statement PDFs into QBO or OFX files for QuickBooks" />
+  <meta property="og:description" content="Create QBO (Web Connect) or OFX files from bank and credit card statement PDFs, processed in your browser with stable transaction IDs and a balance check." />
+  <meta property="og:url" content="https://wubiaoqing.github.io/localtieout/bank-statement-to-qbo.html" />
+  <meta property="og:image" content="https://wubiaoqing.github.io/localtieout/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./assets/index-I4TxZWkV.css" />
+  <script src="./analytics-config.js"></script>
+  <script src="./analytics.js"></script>
+  <style>
+    .guide{max-width:820px;margin:0 auto;padding:36px 20px 60px}
+    .guide h1{font-size:2.2rem;line-height:1.2}
+    .guide h2{margin-top:1.8em}
+    .guide table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff}
+    .guide th,.guide td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+    .guide th{background:#f1f5f3}
+    .guide details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+    .guide .cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+    .guide-nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:#fff}
+  </style>
+</head>
+<body>
+  <nav class="guide-nav" aria-label="Guide navigation"><a class="brand" href="./"><img src="./favicon.svg" width="26" height="26" alt="" /> <strong>LocalTieout</strong></a><a href="./#converter">Converter</a><a href="./#feedback">Feedback</a><a href="./privacy.html">Privacy</a></nav>
+  <main class="guide">
+    <div class="pill"><span class="dot"></span> 100% local · no upload · no sign-up</div>
+    <h1>Turn bank statement PDFs into QBO or OFX files for QuickBooks</h1>
+    <div class="cta"><a class="btn btn-primary btn-lg" href="./#converter">Open the free converter</a><a class="btn btn-outline btn-lg" href="./">See all features</a></div>
+    
+<p class="lead">QuickBooks imports bank activity from QBO files (Web Connect format). Banks often only offer recent history as a download, while older months are available only as PDF statements. LocalTieout reads those PDFs in your browser and writes a QBO or OFX file you can import, with a balance check before you export.</p>
+<h2>QBO vs OFX vs CSV</h2>
+<table>
+<thead><tr><th>Format</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>QBO (Web Connect)</td><td>Importing bank or card transactions into QuickBooks</td></tr>
+<tr><td>OFX</td><td>Other finance apps that accept Open Financial Exchange files</td></tr>
+<tr><td>CSV (3-col)</td><td>Apps that import Date, Description, Amount — including CSV bank import</td></tr>
+</tbody>
+</table>
+<h2>How to make a QBO file from a PDF statement</h2>
+<ol>
+<li>Drop the statement PDF on the <a href="./#converter">converter</a>. Credit card statements are detected and marked as card accounts.</li>
+<li>Check the tie-out. Importing rows that don’t add up creates reconciliation problems later, so fix flagged rows first.</li>
+<li>Click <strong>QBO</strong> or <strong>OFX</strong> and save the file.</li>
+<li>In QuickBooks, use the bank-transaction upload / Web Connect import and choose the account the statement belongs to.</li>
+</ol>
+<h2>Duplicate protection</h2>
+<p>Each transaction gets a stable ID (FITID) derived from its contents, so if the same transaction is imported twice, your accounting app can recognise it as a duplicate. Identical transactions on the same day are still given distinct IDs.</p>
+<h2>Things to check before importing</h2>
+<ul>
+<li><strong>Signs.</strong> On credit card statements, purchases and payments can be printed differently. Use the sign flip option if debits and credits come out reversed.</li>
+<li><strong>Account type.</strong> Bank accounts and credit cards are exported with the matching account type.</li>
+<li><strong>Currency.</strong> The currency detected on the statement is written into the file.</li>
+<li><strong>Date order.</strong> Check whether the statement uses MM/DD or DD/MM if dates look wrong.</li>
+</ul>
+<p>QuickBooks is a trademark of Intuit Inc. LocalTieout is not affiliated with Intuit or any bank. QBO and OFX export are Pro features; purchasing isn’t open yet. Checking any statement is free.</p>
+
+    <div class="cta"><a class="btn btn-primary btn-lg" href="./#converter">Convert a statement now</a></div>
+    <h2>Related guides</h2>
+    <ul><li><a href="./bank-statement-pdf-to-csv.html">Bank statement PDF to CSV</a></li><li><a href="./bank-statement-pdf-to-excel.html">Bank statement PDF to Excel</a></li><li><a href="./credit-card-statement-to-excel.html">Credit card statement to Excel</a></li></ul>
+  </main>
+  <footer class="footer"><div class="wrap footer-in"><div>© 2026 LocalTieout · <a href="./">Home</a> · <a href="./privacy.html">Privacy</a> · <a href="./#feedback">Feedback</a></div><div class="muted small">Not affiliated with any bank, Intuit or Xero. QuickBooks is a trademark of Intuit Inc.</div></div></footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Credit Card Statement to Excel or CSV — Private, In-Browser | LocalTieout</title>
+  <meta name="description" content="Convert credit card statement PDFs to Excel or CSV without uploading them. Handles purchase/payment signs, and checks rows against the running balance." />
+  <link rel="canonical" href="https://wubiaoqing.github.io/localtieout/credit-card-statement-to-excel.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Credit card statement to Excel or CSV, checked against the statement balance" />
+  <meta property="og:description" content="Convert credit card statement PDFs to Excel or CSV without uploading them. Handles purchase/payment signs, and checks rows against the running balance." />
+  <meta property="og:url" content="https://wubiaoqing.github.io/localtieout/credit-card-statement-to-excel.html" />
+  <meta property="og:image" content="https://wubiaoqing.github.io/localtieout/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./assets/index-I4TxZWkV.css" />
+  <script src="./analytics-config.js"></script>
+  <script src="./analytics.js"></script>
+  <style>
+    .guide{max-width:820px;margin:0 auto;padding:36px 20px 60px}
+    .guide h1{font-size:2.2rem;line-height:1.2}
+    .guide h2{margin-top:1.8em}
+    .guide table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff}
+    .guide th,.guide td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+    .guide th{background:#f1f5f3}
+    .guide details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+    .guide .cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+    .guide-nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:#fff}
+  </style>
+</head>
+<body>
+  <nav class="guide-nav" aria-label="Guide navigation"><a class="brand" href="./"><img src="./favicon.svg" width="26" height="26" alt="" /> <strong>LocalTieout</strong></a><a href="./#converter">Converter</a><a href="./#feedback">Feedback</a><a href="./privacy.html">Privacy</a></nav>
+  <main class="guide">
+    <div class="pill"><span class="dot"></span> 100% local · no upload · no sign-up</div>
+    <h1>Credit card statement to Excel or CSV, checked against the statement balance</h1>
+    <div class="cta"><a class="btn btn-primary btn-lg" href="./#converter">Open the free converter</a><a class="btn btn-outline btn-lg" href="./">See all features</a></div>
+    
+<p class="lead">Credit card statements are laid out differently from bank statements: payments and refunds reduce the balance, purchases increase it, and some issuers print transaction and posting dates side by side. LocalTieout recognises card statements, gets the signs right, and checks the rows against the statement balance — in your browser, without uploading the PDF.</p>
+<h2>What’s different about card statements</h2>
+<ul>
+<li><strong>Signs are reversed compared with a bank account.</strong> A purchase increases what you owe. LocalTieout detects card statements and treats charges and payments accordingly.</li>
+<li><strong>Two date columns.</strong> Some issuers show both a transaction date and a posting date. The transaction date is used.</li>
+<li><strong>Credits shown with a minus or CR.</strong> Payments and refunds are read as credits.</li>
+<li><strong>Previous and new balance.</strong> These are used for the opening/closing balance check.</li>
+</ul>
+<p>Try it with the <a href="./samples/sample-credit-card.pdf">credit card sample statement</a>.</p>
+<h2>Steps</h2>
+<ol>
+<li>Download the monthly statement PDF from your card issuer’s website.</li>
+<li>Drop it on the <a href="./#converter">converter</a>.</li>
+<li>If charges appear with the wrong sign, tick the option to flip signs.</li>
+<li>Review the tie-out and correct any highlighted row.</li>
+<li>Export CSV (free, first 15 rows) or Excel .xlsx (Pro). Copy also works for pasting into a spreadsheet.</li>
+</ol>
+<h2>Uses</h2>
+<ul>
+<li>Sorting a year of card spending into categories for budgeting</li>
+<li>Preparing expense reports from card statements</li>
+<li>Importing card activity into bookkeeping software via 3-column CSV, QBO or OFX</li>
+</ul>
+<h2>Limits</h2>
+<p>Only text-based PDFs work; scanned statements don’t. Layouts vary between issuers, so rely on the tie-out result rather than assuming every row was read correctly. If something is misread, you can edit it in the table, and you can tell us about the layout with the feedback form on the converter page — please don’t include statement contents.</p>
+
+    <div class="cta"><a class="btn btn-primary btn-lg" href="./#converter">Convert a statement now</a></div>
+    <h2>Related guides</h2>
+    <ul><li><a href="./bank-statement-pdf-to-csv.html">Bank statement PDF to CSV</a></li><li><a href="./bank-statement-pdf-to-excel.html">Bank statement PDF to Excel</a></li><li><a href="./bank-statement-to-qbo.html">Bank statement to QBO</a></li></ul>
+  </main>
+  <footer class="footer"><div class="wrap footer-in"><div>© 2026 LocalTieout · <a href="./">Home</a> · <a href="./privacy.html">Privacy</a> · <a href="./#feedback">Feedback</a></div><div class="muted small">Not affiliated with any bank, Intuit or Xero. QuickBooks is a trademark of Intuit Inc.</div></div></footer>
+</body>
+</html>
