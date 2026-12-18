@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wubiaoqing.github.io/localtieout/sitemap.xml

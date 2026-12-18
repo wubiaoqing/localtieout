@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LocalTieout — Bank Statement PDF to CSV & Excel, 100% in Your Browser</title>
+  <meta name="description" content="Convert bank and credit card statement PDFs to CSV, Excel, QBO and OFX without uploading them. Runs entirely in your browser and checks every row against the running balance. Free to try, Pro is $19 one-time." />
+  <meta name="keywords" content="bank statement pdf to csv, bank statement to excel, pdf to qbo, statement converter offline, private bank statement converter" />
+  <link rel="canonical" href="https://wubiaoqing.github.io/localtieout/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LocalTieout — Bank Statement PDF to CSV & Excel, without uploading" />
+  <meta property="og:description" content="Your statement never leaves your device. Convert to CSV, Excel, QBO & OFX and verify every row against the running balance." />
+  <meta property="og:url" content="https://wubiaoqing.github.io/localtieout/" />
+  <meta property="og:image" content="https://wubiaoqing.github.io/localtieout/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://wubiaoqing.github.io/localtieout/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b3b36" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LocalTieout",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any (web browser)",
+    "description": "Private, in-browser bank statement PDF to CSV, Excel, QBO and OFX converter with running-balance tie-out.",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" },
+      { "@type": "Offer", "price": "19", "priceCurrency": "USD", "name": "Pro Lifetime" }
+    ]
+  }
+  </script>
+  <script type="module" crossorigin src="./assets/index-DMcIV-OB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B2K__nbV.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top" aria-label="LocalTieout home">
+        <img src="./favicon.svg" width="28" height="28" alt="" />
+        <span>LocalTieout</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#converter">Converter</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn btn-ghost btn-sm" id="nav-activate">Activate license</button>
+        <a class="btn btn-primary btn-sm" href="#converter">Convert a PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="pill"><span class="dot"></span> 100% local · no upload · no sign-up</div>
+          <h1>Bank statement PDFs →<br />clean spreadsheets.<br /><span class="grad">Without uploading them.</span></h1>
+          <p class="lead">Drop a bank or credit-card statement PDF and get CSV, Excel, QBO or OFX in seconds. Everything runs inside your browser, and every row is checked against the running balance so you know the numbers tie out.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#converter">Convert a statement free</a>
+            <button class="btn btn-outline btn-lg" id="hero-sample">Try a sample statement</button>
+          </div>
+          <ul class="trust">
+            <li>✓ Files never leave your device</li>
+            <li>✓ Works offline after load</li>
+            <li>✓ No AI, deterministic parsing</li>
+            <li>✓ Pro: $19 once, no subscription</li>
+          </ul>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <div class="mock-head"><span class="badge-ok">✓ Tied out · difference 0.00</span><span class="muted small">northwind-jan-2026.pdf</span></div>
+          <table class="mock-table">
+            <thead><tr><th>Date</th><th>Description</th><th class="num">Amount</th><th class="num">Balance</th></tr></thead>
+            <tbody>
+              <tr><td>2026-01-02</td><td>DIRECT DEP PAYROLL ACME CORP</td><td class="num pos">+3,200.00</td><td class="num">5,650.10</td></tr>
+              <tr><td>2026-01-03</td><td>POS PURCHASE WHOLE FOODS MKT</td><td class="num neg">−86.42</td><td class="num">5,563.68</td></tr>
+              <tr><td>2026-01-05</td><td>ACH DEBIT CITY UTILITIES</td><td class="num neg">−142.19</td><td class="num">5,421.49</td></tr>
+              <tr><td>2026-01-09</td><td>ZELLE FROM JANE DOE</td><td class="num pos">+250.00</td><td class="num">5,671.49</td></tr>
+              <tr><td>2026-01-12</td><td>CHECK #1042</td><td class="num neg">−1,200.00</td><td class="num">4,471.49</td></tr>
+            </tbody>
+          </table>
+          <div class="mock-foot"><span>Opening 2,450.10</span><span>→</span><span>Closing 3,872.32</span><span class="lock">🔒 stays on this device</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="converter">
+      <div class="section-head">
+        <h2>Convert your statement</h2>
+        <p>Text-based PDFs downloaded from online banking work best. Scanned paper statements aren’t supported yet.</p>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop PDF statements here or press Enter to choose files">
+        <input type="file" id="file-input" accept="application/pdf,.pdf" multiple hidden />
+        <div class="dz-icon">📄</div>
+        <div class="dz-title">Drop PDF statements here</div>
+        <div class="dz-sub">or <button class="linklike" id="browse-btn" type="button">click to choose files</button> · multiple months at once</div>
+        <div class="dz-samples">No statement handy?
+          <button class="chip" data-sample="us" type="button">US checking</button>
+          <button class="chip" data-sample="uk" type="button">UK current account</button>
+          <button class="chip" data-sample="card" type="button">Credit card</button>
+          <button class="chip" data-sample="eu" type="button">European (1.234,56)</button>
+        </div>
+        <div class="dz-privacy">🔒 Processed locally with pdf.js. Open DevTools → Network: nothing is sent.</div>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+      <div id="workbench" class="workbench" hidden>
+        <div class="wb-toolbar">
+          <div class="tabs" id="file-tabs" role="tablist"></div>
+          <div class="wb-actions">
+            <button class="btn btn-ghost btn-sm" id="add-more" type="button">+ Add PDFs</button>
+            <button class="btn btn-ghost btn-sm" id="clear-all" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div class="summary" id="summary"></div>
+
+        <div class="controls">
+          <label>Date order
+            <select id="opt-dateorder"><option value="auto">Auto-detect</option><option value="MDY">MM/DD/YYYY</option><option value="DMY">DD/MM/YYYY</option></select>
+          </label>
+          <label>Export dates
+            <select id="opt-datefmt"><option value="iso">YYYY-MM-DD</option><option value="mdy">MM/DD/YYYY</option><option value="dmy">DD/MM/YYYY</option></select>
+          </label>
+          <label>Amount columns
+            <select id="opt-amountmode"><option value="signed">Single signed Amount</option><option value="split">Separate Debit / Credit</option></select>
+          </label>
+          <label class="check"><input type="checkbox" id="opt-flip" /> Flip signs (some credit cards)</label>
+          <label class="check"><input type="checkbox" id="opt-balance" checked /> Include balance</label>
+          <label class="check"><input type="checkbox" id="opt-cc" /> Credit-card account (QBO/OFX)</label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="tx-table" id="tx-table">
+            <thead>
+              <tr><th class="c-check"></th><th>Date</th><th>Description</th><th class="num">Money out</th><th class="num">Money in</th><th class="num">Balance</th><th class="c-del"></th></tr>
+            </thead>
+            <tbody id="tx-body"></tbody>
+          </table>
+        </div>
+        <div class="table-foot">
+          <button class="btn btn-ghost btn-sm" id="add-row" type="button">+ Add row</button>
+          <span class="muted small" id="edit-hint">Click any cell to edit. Edits re-run the balance check instantly.</span>
+        </div>
+
+        <div class="export-bar">
+          <div class="export-left">
+            <span class="plan-badge" id="plan-badge">Free</span>
+            <span class="muted small" id="export-note"></span>
+          </div>
+          <div class="export-buttons">
+            <label class="check small" id="merge-wrap"><input type="checkbox" id="opt-merge" /> Merge all files <span class="pro-tag">Pro</span></label>
+            <button class="btn btn-outline" data-export="csv" type="button">CSV</button>
+            <button class="btn btn-outline" data-export="simple" type="button">CSV (3-col)</button>
+            <button class="btn btn-outline" data-export="xlsx" type="button">Excel .xlsx <span class="pro-tag">Pro</span></button>
+            <button class="btn btn-outline" data-export="qbo" type="button">QBO <span class="pro-tag">Pro</span></button>
+            <button class="btn btn-outline" data-export="ofx" type="button">OFX <span class="pro-tag">Pro</span></button>
+            <button class="btn btn-ghost" data-export="copy" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="how">
+      <div class="section-head"><h2>How it works</h2></div>
+      <div class="grid-3">
+        <div class="card"><div class="step">1</div><h3>Drop your PDFs</h3><p>One statement or a whole year of them. Your browser reads the text positions inside each PDF with Mozilla’s open-source pdf.js.</p></div>
+        <div class="card"><div class="step">2</div><h3>Review &amp; tie out</h3><p>We rebuild the transaction table and re-add every row against the printed running balance. Any row that doesn’t reconcile is flagged so you can fix it in place.</p></div>
+        <div class="card"><div class="step">3</div><h3>Export</h3><p>Download CSV for spreadsheets, Excel with a tie-out sheet, or QBO/OFX for QuickBooks and other accounting apps. The file is written straight to your downloads.</p></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="privacy">
+      <div class="wrap">
+        <div class="section-head"><h2>Private by architecture, not by promise</h2><p>A bank statement shows your account number, salary, rent and every purchase. It shouldn’t sit on a stranger’s server just to change file format.</p></div>
+        <div class="grid-3">
+          <div class="card"><h3>🔒 Nothing is uploaded</h3><p>The PDF is parsed by JavaScript in this tab. There is no backend that receives statements, and this site has no database of files.</p></div>
+          <div class="card"><h3>🛡️ Enforced by your browser</h3><p>A strict Content-Security-Policy limits network connections to this site’s own static files. If code tried to send your data elsewhere, the browser would block it.</p></div>
+          <div class="card"><h3>✈️ Check it yourself</h3><p>Load the page, turn off Wi-Fi, then convert a statement. It still works. Or watch the Network tab in DevTools while converting.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="pricing">
+      <div class="section-head"><h2>Simple pricing</h2><p>Check every statement for free. Pay once when you need full exports — no subscription.</p></div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <ul>
+            <li>Convert &amp; preview every transaction</li>
+            <li>Full running-balance tie-out check</li>
+            <li>Edit rows before export</li>
+            <li>CSV export: first 15 rows per statement, 3 exports/day</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#converter">Start free</a>
+        </div>
+        <div class="price-card featured">
+          <div class="ribbon">Best value</div>
+          <h3>Pro Lifetime</h3>
+          <div class="price">$19 <span>one-time</span></div>
+          <ul>
+            <li>Unlimited rows, files &amp; exports</li>
+            <li>Merge many statements into one file</li>
+            <li>Excel (.xlsx), QBO &amp; OFX export</li>
+            <li>Use on up to 3 browsers · no renewal</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-buy="lifetime" type="button" disabled aria-disabled="true">Pro Lifetime — not available yet</button>
+        </div>
+        <div class="price-card">
+          <h3>30-Day Pass</h3>
+          <div class="price">$9 <span>one-time</span></div>
+          <ul>
+            <li>Everything in Pro for 30 days</li>
+            <li>Ideal for a one-off tax or catch-up job</li>
+            <li>No automatic renewal</li>
+          </ul>
+          <button class="btn btn-outline btn-block" data-buy="pass" type="button" disabled aria-disabled="true">30-Day Pass — not available yet</button>
+        </div>
+      </div>
+      <p class="muted center small">Purchasing isn't available yet — checkout is not open. The free converter works without buying. Already bought? <button class="linklike" id="pricing-activate" type="button">Activate your license key</button>.</p>
+    </section>
+
+    <section class="wrap section" id="faq">
+      <div class="section-head"><h2>FAQ</h2></div>
+      <div class="faq">
+        <details><summary>Is my bank statement uploaded anywhere?</summary><p>No. The PDF is opened and parsed inside your browser. The only network requests are for loading this site’s own files, and — only if you buy or activate Pro — checking your license key with the payment provider. Your statement data is never included.</p></details>
+        <details><summary>Which statements work?</summary><p>Text-based PDFs (you can select the text) from banks and card issuers, including layouts with separate withdrawal/deposit columns, a single signed amount column, CR/DR markers, parentheses for negatives, European 1.234,56 decimals, and UK/US/ISO date formats. If a row is misread, the balance check flags it and you can fix it in the table.</p></details>
+        <details><summary>What does “tied out” mean?</summary><p>For each row with a printed running balance we check that previous balance + amount = balance. We also check opening balance + all transactions = closing balance, and printed totals when present. “Tied” means the extracted numbers agree to the cent. It is a consistency check, not an audit.</p></details>
+        <details><summary>Do you support scanned statements?</summary><p>Not yet. If you can’t highlight text in your PDF viewer, it’s a scanned image and we’ll tell you so.</p></details>
+        <details><summary>How do I unlock Pro?</summary><p>After checkout you’ll receive a license key on the confirmation page and by email. Click “Activate license”, paste the key, and Pro unlocks in this browser.</p></details>
+        <details><summary>Can I import into QuickBooks or Xero?</summary><p>Yes. Use the 3-column CSV (Date, Description, Amount) with bank-transaction CSV import, or Pro’s QBO (QuickBooks Web Connect) / OFX files. Each transaction gets a stable ID so re-imports can be de-duplicated by your accounting app.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div>© <span id="year"></span> LocalTieout · <a href="./privacy.html">Privacy</a></div>
+      <div class="muted small">Not affiliated with any bank, Intuit or Xero. QuickBooks is a trademark of Intuit Inc.</div>
+    </div>
+  </footer>
+
+  <dialog id="license-dialog" class="modal">
+    <form method="dialog" class="modal-in" id="license-form">
+      <h3>Activate Pro</h3>
+      <p class="muted">Paste the license key from your purchase receipt.</p>
+      <input type="text" id="license-input" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" spellcheck="false" />
+      <div id="license-msg" class="small" role="status"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" value="cancel" type="submit">Close</button>
+        <button class="btn btn-primary" id="license-submit" type="button">Activate</button>
+      </div>
+      <div id="license-manage" class="small muted" hidden>Pro is active in this browser. <button class="linklike" type="button" id="license-remove">Remove license from this browser</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="upgrade-dialog" class="modal">
+    <div class="modal-in">
+      <h3 id="upgrade-title">Unlock Pro</h3>
+      <p class="muted" id="upgrade-reason">Get unlimited exports, Excel, QBO/OFX and merged files.</p>
+      <div class="upgrade-plans">
+        <button class="btn btn-primary btn-block" data-buy="lifetime" type="button" disabled aria-disabled="true">Pro Lifetime — not available yet</button>
+        <button class="btn btn-outline btn-block" data-buy="pass" type="button" disabled aria-disabled="true">30-Day Pass — not available yet</button>
+      </div>
+      <p class="small muted">Already purchased? <button class="linklike" type="button" id="upgrade-activate">Activate your license key</button></p>
+      <div class="modal-actions"><button class="btn btn-ghost" type="button" id="upgrade-close">Maybe later</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="password-dialog" class="modal">
+    <div class="modal-in">
+      <h3>Password-protected PDF</h3>
+      <p class="muted" id="password-file"></p>
+      <input type="password" id="password-input" placeholder="PDF password" autocomplete="off" />
+      <div id="password-msg" class="small"></div>
+      <p class="small muted">The password is only used to open the file in your browser. It isn’t stored or sent.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="password-skip">Skip file</button>
+        <button class="btn btn-primary" type="button" id="password-submit">Open</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
