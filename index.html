@@ -34,6 +34,7 @@
   </script>
   <script type="module" crossorigin src="./assets/index-fOysIY6x.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-I4TxZWkV.css">
+  <link rel="stylesheet" href="./assets/hero-demo.css">
 </head>
 <body>
   <header class="nav">
@@ -75,19 +76,26 @@
             <li>✓ Pro: $19 once, no subscription</li>
           </ul>
         </div>
-        <div class="hero-card" aria-hidden="true">
-          <div class="mock-head"><span class="badge-ok">✓ Tied out · difference 0.00</span><span class="muted small">northwind-jan-2026.pdf</span></div>
-          <table class="mock-table">
-            <thead><tr><th>Date</th><th>Description</th><th class="num">Amount</th><th class="num">Balance</th></tr></thead>
+        <div class="hero-card hero-demo" id="hero-demo">
+          <div class="demo-label"><span class="demo-tag">Live example</span> Sample statement, parsed and checked in your browser</div>
+          <div class="mock-head"><span class="muted small">sample-us-checking.pdf · Northwind Community Bank</span></div>
+          <div class="demo-tie tie tied" role="status"><div class="big">✓ Tied out to the cent</div><div class="sub">8 running-balance rows checked · Opening 2,450.10 + transactions = closing 3,872.32</div></div>
+          <div class="demo-stats"><span><b>8</b> transactions</span><span>Money out <b>2,028.61</b></span><span>Money in <b>3,450.83</b></span></div>
+          <table class="mock-table demo-table">
+            <thead><tr><th class="c-check"></th><th>Date</th><th>Description</th><th class="num">Out</th><th class="num">In</th><th class="num">Balance</th></tr></thead>
             <tbody>
-              <tr><td>2026-01-02</td><td>DIRECT DEP PAYROLL ACME CORP</td><td class="num pos">+3,200.00</td><td class="num">5,650.10</td></tr>
-              <tr><td>2026-01-03</td><td>POS PURCHASE WHOLE FOODS MKT</td><td class="num neg">−86.42</td><td class="num">5,563.68</td></tr>
-              <tr><td>2026-01-05</td><td>ACH DEBIT CITY UTILITIES</td><td class="num neg">−142.19</td><td class="num">5,421.49</td></tr>
-              <tr><td>2026-01-09</td><td>ZELLE FROM JANE DOE</td><td class="num pos">+250.00</td><td class="num">5,671.49</td></tr>
-              <tr><td>2026-01-12</td><td>CHECK #1042</td><td class="num neg">−1,200.00</td><td class="num">4,471.49</td></tr>
+              <tr><td class="c-check"><span class="rowcheck ok" title="Running balance matches">✓</span></td><td class="d-date">2026-01-02</td><td class="d-desc">DIRECT DEP PAYROLL ACME CORP PPD ID 998877</td><td class="num d-out"></td><td class="num d-in pos">3,200.00</td><td class="num">5,650.10</td></tr>
+              <tr><td class="c-check"><span class="rowcheck ok" title="Running balance matches">✓</span></td><td class="d-date">2026-01-03</td><td class="d-desc">POS PURCHASE WHOLE FOODS MKT #10221 SAN FRANCISCO CA CARD 4412</td><td class="num d-out">86.42</td><td class="num d-in pos"></td><td class="num">5,563.68</td></tr>
+              <tr><td class="c-check"><span class="rowcheck ok" title="Running balance matches">✓</span></td><td class="d-date">2026-01-05</td><td class="d-desc">ACH DEBIT CITY UTILITIES AUTOPAY</td><td class="num d-out">142.19</td><td class="num d-in pos"></td><td class="num">5,421.49</td></tr>
+              <tr><td class="c-check"><span class="rowcheck ok" title="Running balance matches">✓</span></td><td class="d-date">2026-01-09</td><td class="d-desc">ZELLE FROM JANE DOE</td><td class="num d-out"></td><td class="num d-in pos">250.00</td><td class="num">5,671.49</td></tr>
+              <tr><td class="c-check"><span class="rowcheck ok" title="Running balance matches">✓</span></td><td class="d-date">2026-01-12</td><td class="d-desc">CHECK #1042</td><td class="num d-out">1,200.00</td><td class="num d-in pos"></td><td class="num">4,471.49</td></tr>
+              <tr><td class="c-check"><span class="rowcheck ok" title="Running balance matches">✓</span></td><td class="d-date">2026-01-15</td><td class="d-desc">ONLINE TRANSFER TO SAVINGS XXXXXX9910</td><td class="num d-out">500.00</td><td class="num d-in pos"></td><td class="num">3,971.49</td></tr>
+              <tr><td class="c-check"><span class="rowcheck ok" title="Running balance matches">✓</span></td><td class="d-date">2026-01-20</td><td class="d-desc">ATM WITHDRAWAL 5TH AVE</td><td class="num d-out">100.00</td><td class="num d-in pos"></td><td class="num">3,871.49</td></tr>
+              <tr><td class="c-check"><span class="rowcheck ok" title="Running balance matches">✓</span></td><td class="d-date">2026-01-28</td><td class="d-desc">INTEREST PAYMENT</td><td class="num d-out"></td><td class="num d-in pos">0.83</td><td class="num">3,872.32</td></tr>
             </tbody>
           </table>
-          <div class="mock-foot"><span>Opening 2,450.10</span><span>→</span><span>Closing 3,872.32</span><span class="lock">🔒 stays on this device</span></div>
+          <div class="mock-foot"><span>Every row ✓ = running balance matches</span><span class="lock">🔒 stays on this device</span></div>
+          <div class="demo-cta"><button class="btn btn-outline btn-sm" type="button" id="demo-open">Open this sample in the converter ↓</button></div>
         </div>
       </div>
     </section>
@@ -324,5 +332,6 @@
   <script src="./analytics.js"></script>
   <script src="./feedback-config.js"></script>
   <script src="./feedback.js"></script>
+  <script src="./hero-demo.js"></script>
 </body>
 </html>
